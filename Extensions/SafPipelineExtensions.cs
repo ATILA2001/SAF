@@ -75,14 +75,14 @@ public static class SafPipelineExtensions
         // Root redirect: landing común para todos los usuarios autenticados
         app.MapGet("/", (HttpContext ctx) =>
         {
-            ctx.Response.Redirect("/home", permanent: false);
+            ctx.Response.Redirect(ctx.Request.PathBase.Add("/home").ToUriComponent(), permanent: false);
         }).RequireAuthorization();
 
         // Logout
         app.MapGet("/Account/Logout", async (HttpContext ctx, IConfiguration cfg) =>
         {
             await ctx.SignOutAsync(SafBuilderExtensions.SharedScheme);
-            var authWebBase = cfg["AuthWeb:BaseUrl"] ?? string.Empty;
+            var authWebBase = (cfg["AuthWeb:BaseUrl"] ?? string.Empty).TrimEnd('/');
             ctx.Response.Redirect($"{authWebBase}/Account/Login");
         }).AllowAnonymous();
 

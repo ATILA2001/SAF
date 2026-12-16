@@ -27,7 +27,7 @@
         <div class="saf-home__grid">
             @foreach (var link in VisiblePages)
             {
-                <a class="saf-home__tile" href="@link.Url">
+                <a class="saf-home__tile" href="@link.Url.TrimStart('/')">
                     <span class="rzi">@link.Icon</span>
                     <strong>@link.Title</strong>
                     <small>@link.Description</small>

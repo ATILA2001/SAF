@@ -100,6 +100,7 @@ public static class SafBuilderExtensions
             .AddCookie(SharedScheme, options =>
             {
                 options.Cookie.Name        = sharedCookieName;
+                options.Cookie.Path        = "/";
                 options.Cookie.Domain      = string.IsNullOrWhiteSpace(sharedCookieDomain)
                                                  ? null : sharedCookieDomain;
                 options.Cookie.SameSite    = SameSiteMode.None;

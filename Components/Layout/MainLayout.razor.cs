@@ -62,7 +62,7 @@ public partial class MainLayout : IDisposable
 
         var isCurrent = await PermissionVersionService.IsVersionCurrentAsync(_user);
         if (!isCurrent)
-            Navigation.NavigateTo("/Account/Login", forceLoad: true);
+            Navigation.NavigateTo("Account/Login", forceLoad: true);
     }
 
     private void EnsureCurrentPageAccessible()
@@ -74,7 +74,7 @@ public partial class MainLayout : IDisposable
         if (AdminClaims.IsAdmin(_user)) return;
 
         if (!PermissionService.CanAccess(_user, path))
-            Navigation.NavigateTo("/Account/AccessDenied", replace: true);
+            Navigation.NavigateTo("Account/AccessDenied", replace: true);
     }
 
     public bool CanShowPage(string path)

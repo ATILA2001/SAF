@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <base href="/" />
+    <base href="@NavigationBase" />
     @* Orden del cascade: tokens → overrides del tema Radzen → estilos propios. *@
     <link rel="stylesheet" href="tokens.css" />
     <link rel="stylesheet" href="radzen-overrides.css" />
@@ -27,6 +27,8 @@
 @code {
     [CascadingParameter]
     private HttpContext HttpContext { get; set; } = default!;
+
+    private string NavigationBase => HttpContext.Request.PathBase.ToUriComponent().TrimEnd('/') + "/";
 
     // Tema persistido por RadzenCookieThemeService (cookie "RadzenTheme"); el SSR
     // debe leerla para no pisarla con el valor por defecto en cada carga.

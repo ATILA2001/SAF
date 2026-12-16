@@ -1,5 +1,6 @@
 @page "/Account/Login"
 @attribute [Microsoft.AspNetCore.Authorization.AllowAnonymous]
+@using SAF.Security
 
 @inject NavigationManager Navigation
 @inject IConfiguration Configuration
@@ -15,12 +16,8 @@
         // el returnUrl contra sus AllowedReturnUrls (igual que SAI).
         var clientId = Configuration["AuthWeb:ClientId"] ?? string.Empty;
 
-        // El middleware de la cookie arma un ReturnUrl relativo (ej: "/pagos"), pero
-        // IsReturnUrlAllowed de Auth.Web compara por mismo origen y necesita una URI
-        // absoluta: sin esto descarta el destino y el login vuelve al inicio.
-        var returnUrl = string.IsNullOrWhiteSpace(ReturnUrl)
-            ? Navigation.BaseUri
-            : Navigation.ToAbsoluteUri(ReturnUrl).ToString();
+        // El challenge de cookie usa una ruta del servidor; Auth.Web necesita un absoluto propio.
+        var returnUrl = LocalReturnUrl.Resolve(ReturnUrl, Navigation.BaseUri);
 
         Navigation.NavigateTo(
             $"{authWebBase}/Account/Login" +
