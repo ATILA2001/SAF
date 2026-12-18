@@ -131,6 +131,10 @@ public class IisSubapplicationTests
         using var document = await context.OpenAsync(request => request.Address(pageUri.AbsoluteUri).Content(html));
         var documentBase = new Uri(document.BaseUri);
 
+        // Aviso de circuito caído: blazor.web.js lo busca por id; sin él, una excepción
+        // no controlada deja la página dibujada pero sin responder.
+        Assert.IsNotNull(document.QuerySelector("#blazor-error-ui a.reload"), "blazor-error-ui");
+
         foreach (var resource in new[] { "app.css", "js/exportHelpers.js", "_framework/blazor.web.js" })
         {
             var target = new Uri(documentBase, resource);
