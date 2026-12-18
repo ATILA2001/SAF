@@ -224,3 +224,37 @@ html, body, #app {
     text-transform: uppercase;
     color: var(--rz-primary);
 }
+
+/* ===========================================================================
+   Aviso de circuito caído (App.razor). Oculto por defecto: blazor.web.js le pone
+   display:block cuando el circuito termina por una excepción no controlada.
+   Vive acá y no en un .razor.css: tiene que verse aunque falte el bundle de
+   estilos con scope.
+   =========================================================================== */
+#blazor-error-ui {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 3000; /* por encima de diálogos y notificaciones de Radzen */
+    padding: 0.75rem 3rem 0.75rem 1.25rem;
+    background: var(--rz-danger, #b00020);
+    color: var(--rz-on-danger, #fff);
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, .25);
+}
+
+#blazor-error-ui .reload {
+    margin-left: 0.5rem;
+    color: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+#blazor-error-ui .dismiss {
+    position: absolute;
+    right: 1rem;
+    top: 0.65rem;
+    color: inherit;
+    cursor: pointer;
+}
